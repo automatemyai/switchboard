@@ -1,0 +1,128 @@
+{
+  "statusLine": {
+    "type": "command",
+    "command": "{{node}} \"{{crDir}}/hooks/cr-status.mjs\"",
+    "padding": 0
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{node}} \"{{crDir}}/hooks/cr-hook.mjs\"",
+            "timeout": 5,
+            "async": true
+          },
+          {
+            "type": "command",
+            "command": "{{node}} \"{{crDir}}/hooks/cr-context.mjs\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{node}} \"{{crDir}}/hooks/cr-hook.mjs\"",
+            "timeout": 5,
+            "async": true
+          },
+          {
+            "type": "command",
+            "command": "{{node}} \"{{crDir}}/hooks/cr-ghost.mjs\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{node}} \"{{crDir}}/hooks/cr-hook.mjs\"",
+            "timeout": 5,
+            "async": true
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "AskUserQuestion",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{node}} \"{{crDir}}/hooks/cr-hook.mjs\"",
+            "timeout": 5,
+            "async": true
+          }
+        ]
+      },
+      {
+        "matcher": "SendMessage",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{node}} \"{{crDir}}/hooks/cr-message.mjs\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|NotebookEdit|SendMessage",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{node}} \"{{crDir}}/hooks/cr-canon.mjs\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{node}} \"{{crDir}}/hooks/cr-hook.mjs\"",
+            "timeout": 5,
+            "async": true
+          },
+          {
+            "type": "command",
+            "command": "{{node}} \"{{crDir}}/hooks/cr-context.mjs\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Read|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{node}} \"{{crDir}}/hooks/cr-canon.mjs\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "compact|resume|clear",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{node}} \"{{crDir}}/hooks/cr-canon.mjs\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
